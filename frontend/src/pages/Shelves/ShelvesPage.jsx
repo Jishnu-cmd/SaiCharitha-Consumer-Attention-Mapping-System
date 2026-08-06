@@ -2,52 +2,104 @@ import React, { useState, useEffect } from 'react';
 import { Layers, Eye, Plus, Edit3, Trash2, Search, CheckCircle2, TrendingUp, Sparkles, MapPin, X } from 'lucide-react';
 import Breadcrumbs from '../../components/layout/Breadcrumbs';
 
-const SHELVES_STORAGE_KEY = 'retail_shelves_v2';
+const SHELVES_STORAGE_KEY = 'retail_shelves_dmart_v3';
 
 const INITIAL_SHELVES = [
   {
-    id: 'sh-101',
-    name: 'Shelf B3 - Eye Level Display',
-    aisle: 'Aisle 1 - Beverages',
+    id: 'sh-dmart-101',
+    name: 'Row 1 Side A - Milk & Dairy Shelf',
+    aisle: 'Row 1 Side A: Milk & Dairy',
+    products: 'Fresh Milk 1L, Curd 400g, Amul Butter 500g, Paneer, Cheese, Ghee',
     tier: 'Eye-Level (Shelf 3)',
     heightCm: 145,
-    gazeFixationRate: 84.2,
-    avgDwellSec: 3.4,
+    gazeFixationRate: 94.2,
+    avgDwellSec: 4.8,
+    assignedSkusCount: 14,
+    status: 'High Performance',
+  },
+  {
+    id: 'sh-dmart-102',
+    name: 'Row 1 Side B - Packaged Snacks Shelf',
+    aisle: 'Row 1 Side B: Snacks',
+    products: 'Biscuits 300g, Potato Chips 150g, Namkeen 400g, Cookies',
+    tier: 'Eye-Level (Shelf 3)',
+    heightCm: 140,
+    gazeFixationRate: 91.5,
+    avgDwellSec: 4.2,
+    assignedSkusCount: 18,
+    status: 'High Performance',
+  },
+  {
+    id: 'sh-dmart-201',
+    name: 'Row 2 Side A - Cooking Items & Staples Shelf',
+    aisle: 'Row 2 Side A: Cooking Items',
+    products: 'Fortune Basmati Rice 5kg, Rice Flour 1kg, Wheat Atta 10kg, Pulses',
+    tier: 'Mid Shelf (Shelf 2)',
+    heightCm: 110,
+    gazeFixationRate: 86.4,
+    avgDwellSec: 3.5,
+    assignedSkusCount: 22,
+    status: 'High Performance',
+  },
+  {
+    id: 'sh-dmart-202',
+    name: 'Row 2 Side B - Cooking Utensils Shelf',
+    aisle: 'Row 2 Side B: Utensils',
+    products: 'Stainless Steel Knives, Gas Lighters, Chopping Boards, Spatulas',
+    tier: 'Eye-Level (Shelf 3)',
+    heightCm: 135,
+    gazeFixationRate: 88.9,
+    avgDwellSec: 3.9,
+    assignedSkusCount: 16,
+    status: 'High Performance',
+  },
+  {
+    id: 'sh-dmart-301',
+    name: 'Row 3 Side A - Books & Stationery Shelf',
+    aisle: 'Row 3 Side A: Books & Stationery',
+    products: 'Classmate Registers 6-Pack, Ballpoint Pens, Pencils, Art Books',
+    tier: 'Mid Shelf (Shelf 2)',
+    heightCm: 120,
+    gazeFixationRate: 82.1,
+    avgDwellSec: 3.1,
+    assignedSkusCount: 25,
+    status: 'Moderate Focus',
+  },
+  {
+    id: 'sh-dmart-302',
+    name: 'Row 3 Side B - Face Wash & Soaps Shelf',
+    aisle: 'Row 3 Side B: Hygiene & Soaps',
+    products: 'Himalaya Face Wash 150ml, Dove Bathing Soaps 4-Pack, Surf Excel',
+    tier: 'Eye-Level (Shelf 3)',
+    heightCm: 142,
+    gazeFixationRate: 89.6,
+    avgDwellSec: 4.1,
+    assignedSkusCount: 20,
+    status: 'High Performance',
+  },
+  {
+    id: 'sh-dmart-401',
+    name: 'Row 4 Side A - Earphones & Speakers Shelf',
+    aisle: 'Row 4 Side A: Electronics',
+    products: 'boAt Wireless Earphones, Bluetooth Speakers, Audio Headsets',
+    tier: 'Eye-Level (Shelf 3)',
+    heightCm: 150,
+    gazeFixationRate: 95.8,
+    avgDwellSec: 5.4,
     assignedSkusCount: 12,
     status: 'High Performance',
   },
   {
-    id: 'sh-102',
-    name: 'Shelf A2 - Endcap Promo A',
-    aisle: 'Aisle 2 - Snacks & Confectionery',
-    tier: 'Endcap Promo',
-    heightCm: 130,
-    gazeFixationRate: 91.5,
-    avgDwellSec: 4.8,
-    assignedSkusCount: 8,
-    status: 'High Performance',
-  },
-  {
-    id: 'sh-103',
-    name: 'Shelf C4 - Top Shelf Display',
-    aisle: 'Aisle 3 - Cosmetics',
-    tier: 'Top Shelf (Shelf 4)',
-    heightCm: 180,
-    gazeFixationRate: 62.4,
-    avgDwellSec: 2.1,
+    id: 'sh-dmart-402',
+    name: 'Row 4 Side B - Powerbanks & Chargers Shelf',
+    aisle: 'Row 4 Side B: Gadget Accessories',
+    products: 'Mi 20000mAh Power Banks, Fast Chargers, Type-C Cables',
+    tier: 'Eye-Level (Shelf 3)',
+    heightCm: 148,
+    gazeFixationRate: 93.4,
+    avgDwellSec: 4.9,
     assignedSkusCount: 15,
-    status: 'Moderate Focus',
-  },
-  {
-    id: 'sh-104',
-    name: 'Shelf D1 - Bottom Storage Tier',
-    aisle: 'Aisle 4 - Bulk Pantry',
-    tier: 'Bottom Shelf (Shelf 1)',
-    heightCm: 35,
-    gazeFixationRate: 14.6,
-    avgDwellSec: 0.9,
-    assignedSkusCount: 20,
-    status: 'Optimization Needed',
+    status: 'High Performance',
   },
 ];
 
@@ -60,11 +112,12 @@ export default function ShelvesPage() {
 
   const [formData, setFormData] = useState({
     name: '',
-    aisle: 'Aisle 1 - Beverages',
+    aisle: 'Row 1 Side A: Milk & Dairy',
     tier: 'Eye-Level (Shelf 3)',
     heightCm: 145,
     status: 'High Performance',
   });
+
 
   useEffect(() => {
     try {
@@ -227,9 +280,15 @@ export default function ShelvesPage() {
               <div>
                 <h3 className="text-base font-bold text-white leading-tight">{sh.name}</h3>
                 <p className="text-xs text-slate-400 flex items-center gap-1 mt-0.5">
-                  <MapPin className="w-3.5 h-3.5 text-indigo-400" /> {sh.aisle} • Height: {sh.heightCm}cm
+                  <MapPin className="w-3.5 h-3.5 text-indigo-400 shrink-0" /> {sh.aisle} • Height: {sh.heightCm}cm
                 </p>
+                {sh.products && (
+                  <p className="text-[11px] text-emerald-400 mt-1 font-mono font-semibold">
+                    📦 Products: {sh.products}
+                  </p>
+                )}
               </div>
+
 
               {/* Gaze metrics */}
               <div className="grid grid-cols-3 gap-2 text-center text-xs pt-2">
