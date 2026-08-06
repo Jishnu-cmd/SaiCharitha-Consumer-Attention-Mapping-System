@@ -184,8 +184,9 @@ export default function LoginPage() {
           <div className="flex items-center justify-between text-[11px] font-semibold text-zinc-400 mb-2">
             <span className="flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-zinc-300" />
-              Quick Demo Presets
+              Quick Role Login Presets
             </span>
+
             <button onClick={() => setShowRegisterModal(true)} className="text-zinc-300 hover:underline">
               Create New Account
             </button>

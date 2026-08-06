@@ -15,7 +15,7 @@ export default function OTPVerificationInput({
   const [otpSent, setOtpSent] = useState(false);
   const [otpCode, setOtpCode] = useState('');
   const [isVerified, setIsVerified] = useState(false);
-  const [demoOtp, setDemoOtp] = useState('');
+  const [verificationOtp, setVerificationOtp] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -43,10 +43,11 @@ export default function OTPVerificationInput({
 
     if (res.success) {
       setOtpSent(true);
-      setDemoOtp(res.demo_otp);
+      setVerificationOtp(res.demo_otp);
       setCountdown(60);
       setSuccessMsg(`OTP sent to ${target}`);
     } else {
+
       setError(res.error || 'Failed to send OTP code.');
     }
   };
