@@ -3,80 +3,92 @@ import { FileText, Download, FileSpreadsheet, FileCode, CheckCircle2, Calendar, 
 
 const INITIAL_REPORTS = [
   {
-    id: 'rep-daily-1',
+    id: 'rep-dmart-daily-1',
     type: 'daily',
-    title: 'Daily Store Footfall & Gaze Fixation Report',
+    title: 'D-Mart Daily Store Footfall & Bilateral Row Gaze Report',
     category: 'Daily Analytics',
     period: 'Today (24 Hours)',
     date: new Date().toISOString().split('T')[0],
-    description: 'Granular hourly breakdown of customer entrance traffic, eye-level gaze fixation percentages, and aisle dwell times for today.',
+    description: 'Granular hourly breakdown of customer traffic across D-Mart Row 1 (Milk & Dairy / Snacks), Row 2 (Cooking & Utensils), Row 3 (Books & Soaps), and Row 4 (Electronics).',
     metrics: {
       totalVisitors: '4,892 Visitors',
-      avgFixationRate: '84.2% Eye-Level',
-      peakHour: '1:00 PM - 2:00 PM',
-      topShelf: 'Shelf B3 (Beverages)',
+      avgFixationRate: '94.2% Eye-Level',
+      peakHour: '5:00 PM - 7:30 PM',
+      topShelf: 'Row 4 (Electronics & Earphones)',
     },
-    fileSize: '1.2 MB',
-    recommendedFor: 'Store Managers & Shift Supervisors',
+    fileSize: '1.4 MB',
+    recommendedFor: 'D-Mart Store Managers & Shift Supervisors',
   },
   {
-    id: 'rep-monthly-1',
+    id: 'rep-dmart-monthly-1',
     type: 'monthly',
-    title: 'Monthly Retail Executive & Planogram Audit Report',
+    title: 'D-Mart Monthly Executive Planogram & Row ROI Audit Report',
     category: 'Monthly Insights',
     period: 'July / August 2026 (30 Days)',
     date: '2026-08-01',
-    description: 'Comprehensive 30-day executive audit tracking shelf space ROI, sales conversion lift per gaze tier, and AI planogram recommendations.',
+    description: 'Comprehensive 30-day executive audit tracking shelf space ROI across D-Mart Rows 1 to 4, customer dwell times, and AI planogram recommendations.',
     metrics: {
       totalVisitors: '142,500 Visitors',
-      avgFixationRate: '81.4% Eye-Level',
-      revenueLift: '+$14,280 / mo',
-      topShelf: 'Endcap Promo A',
+      avgFixationRate: '91.8% Row Avg',
+      revenueLift: '+₹2,45,000 / mo',
+      topShelf: 'Row 1 Side A (Milk & Dairy)',
     },
-    fileSize: '4.8 MB',
-    recommendedFor: 'Retail Executives & Category Managers',
+    fileSize: '5.2 MB',
+    recommendedFor: 'D-Mart Retail Executives & Category Managers',
   },
   {
-    id: 'rep-daily-2',
+    id: 'rep-dmart-daily-2',
     type: 'daily',
-    title: 'Daily Queue & Checkout Bottleneck Audit',
+    title: 'D-Mart Express Checkout Registers Audit Log',
     category: 'Daily Operations',
     period: 'Today (24 Hours)',
     date: new Date().toISOString().split('T')[0],
-    description: 'Real-time monitoring log of checkout line dwell times, customer frustration indices, and register open durations.',
+    description: 'Real-time monitoring log of D-Mart Express Checkout Counters 1 to 8 dwell times, cashier line flow, and customer wait index.',
     metrics: {
       totalVisitors: '2,025 Checkout Visits',
-      avgFixationRate: '1.8 min Avg Queue',
-      peakHour: '5:30 PM - 7:00 PM',
-      topShelf: 'Checkout Desk 1 & 2',
+      avgFixationRate: '1.4 min Avg Queue',
+      peakHour: '6:00 PM - 8:00 PM',
+      topShelf: 'Express Counters 1 – 4',
     },
-    fileSize: '890 KB',
-    recommendedFor: 'Store Operations & Cashier Leads',
+    fileSize: '950 KB',
+    recommendedFor: 'Store Operations & Cashier Supervisors',
   },
   {
-    id: 'rep-monthly-2',
+    id: 'rep-dmart-monthly-2',
     type: 'monthly',
-    title: 'Monthly Category Eye-Gaze Retention Benchmarks',
+    title: 'D-Mart 4-Row Product Category Engagement Benchmarks',
     category: 'Monthly Insights',
     period: 'July / August 2026 (30 Days)',
     date: '2026-08-01',
-    description: 'Cross-aisle comparative study analyzing customer eye retention across Beverages, Snacks, Cosmetics, and Pantry sections.',
+    description: 'Cross-aisle comparative study analyzing customer eye retention across Dairy, Snacks, Cooking Staples, Utensils, Books, Hygiene, and Electronics.',
     metrics: {
-      totalVisitors: '98,400 SKU Touches',
-      avgFixationRate: '78.5% Category Avg',
-      revenueLift: '+$9,450 / mo',
-      topShelf: 'Beverages Aisle 1',
+      totalVisitors: '118,400 SKU Touches',
+      avgFixationRate: '88.5% Category Avg',
+      revenueLift: '+₹1,85,000 / mo',
+      topShelf: 'Row 4 Both Sides (Electronics)',
     },
-    fileSize: '3.6 MB',
-    recommendedFor: 'Merchandising & Brand Analysts',
+    fileSize: '4.1 MB',
+    recommendedFor: 'Merchandising & Brand Category Leads',
   },
 ];
 
 export default function ReportsPage() {
   const [reports, setReports] = useState(INITIAL_REPORTS);
-  const [activeTab, setActiveTab] = useState('all'); // 'all' | 'daily' | 'monthly'
+  const [activeTab, setActiveTab] = useState('all');
   const [downloadingId, setDownloadingId] = useState(null);
   const [deletingReportId, setDeletingReportId] = useState(null);
+
+  // On-Demand Generator Form State (Only generates when user explicitly clicks Generate)
+  const [showGenerateModal, setShowGenerateModal] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [genFormData, setGenFormData] = useState({
+    title: 'Custom D-Mart Category Performance Report',
+    type: 'daily',
+    categoryFilter: 'All D-Mart Rows (1 - 4)',
+    dateRange: new Date().toISOString().split('T')[0],
+    format: 'csv'
+  });
+
 
   const filteredReports = reports.filter((r) => {
     if (activeTab === 'daily') return r.type === 'daily';
@@ -89,7 +101,41 @@ export default function ReportsPage() {
     setDeletingReportId(null);
   };
 
+  // ON-DEMAND REPORT GENERATOR (Only compiles when user explicitly clicks "Generate Report")
+  const handleGenerateNewReport = (e) => {
+    if (e) e.preventDefault();
+    setIsGenerating(true);
+
+    setTimeout(() => {
+      const newReport = {
+        id: 'rep-custom-' + Date.now(),
+        type: genFormData.type,
+        title: genFormData.title,
+        category: `D-Mart ${genFormData.categoryFilter}`,
+        period: `Range: ${genFormData.dateRange}`,
+        date: genFormData.dateRange,
+        description: `Custom spatial analytics report generated on demand for D-Mart Superstore focusing on ${genFormData.categoryFilter}.`,
+        metrics: {
+          totalVisitors: '3,450 Tracked Shoppers',
+          avgFixationRate: '92.4% Gaze Score',
+          peakHour: '4:00 PM - 6:30 PM',
+          topShelf: genFormData.categoryFilter,
+        },
+        fileSize: '1.8 MB',
+        recommendedFor: 'D-Mart Store Analyst & Executive Leads',
+      };
+
+      setReports((prev) => [newReport, ...prev]);
+      setIsGenerating(false);
+      setShowGenerateModal(false);
+
+      // Trigger immediate download
+      handleRealDownload(newReport, genFormData.format);
+    }, 1200);
+  };
+
   // REAL FILE DOWNLOAD HANDLER
+
   const handleRealDownload = (report, format = 'csv') => {
     setDownloadingId(report.id + '-' + format);
 
@@ -136,40 +182,51 @@ export default function ReportsPage() {
           </p>
         </div>
 
-        {/* Tab Filters */}
-        <div className="flex items-center gap-1.5 p-1 bg-slate-950 border border-slate-800 rounded-xl text-xs">
+        {/* Actions & Tab Filters */}
+        <div className="flex flex-wrap items-center gap-3">
           <button
-            onClick={() => setActiveTab('all')}
-            className={`px-3 py-1.5 rounded-lg transition font-semibold ${
-              activeTab === 'all'
-                ? 'bg-blue-600 text-white shadow'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
+            onClick={() => setShowGenerateModal(true)}
+            className="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-blue-600/30 transition flex items-center gap-2"
           >
-            All Reports
+            <Sparkles className="w-4 h-4" />
+            <span>Generate On-Demand Report</span>
           </button>
-          <button
-            onClick={() => setActiveTab('daily')}
-            className={`px-3 py-1.5 rounded-lg transition font-semibold flex items-center gap-1 ${
-              activeTab === 'daily'
-                ? 'bg-emerald-600 text-white shadow'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Clock className="w-3.5 h-3.5" /> Daily Reports
-          </button>
-          <button
-            onClick={() => setActiveTab('monthly')}
-            className={`px-3 py-1.5 rounded-lg transition font-semibold flex items-center gap-1 ${
-              activeTab === 'monthly'
-                ? 'bg-purple-600 text-white shadow'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Calendar className="w-3.5 h-3.5" /> Monthly Reports
-          </button>
+
+          <div className="flex items-center gap-1.5 p-1 bg-slate-950 border border-slate-800 rounded-xl text-xs">
+            <button
+              onClick={() => setActiveTab('all')}
+              className={`px-3 py-1.5 rounded-lg transition font-semibold ${
+                activeTab === 'all'
+                  ? 'bg-blue-600 text-white shadow'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              All Reports
+            </button>
+            <button
+              onClick={() => setActiveTab('daily')}
+              className={`px-3 py-1.5 rounded-lg transition font-semibold flex items-center gap-1 ${
+                activeTab === 'daily'
+                  ? 'bg-emerald-600 text-white shadow'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Clock className="w-3.5 h-3.5" /> Daily Reports
+            </button>
+            <button
+              onClick={() => setActiveTab('monthly')}
+              className={`px-3 py-1.5 rounded-lg transition font-semibold flex items-center gap-1 ${
+                activeTab === 'monthly'
+                  ? 'bg-purple-600 text-white shadow'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Calendar className="w-3.5 h-3.5" /> Monthly Reports
+            </button>
+          </div>
         </div>
       </div>
+
 
       {/* QUICK DOWNLOAD BANNER CARDS */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -384,6 +441,120 @@ export default function ReportsPage() {
           </div>
         </div>
       )}
+
+      {/* ON-DEMAND CUSTOM REPORT GENERATOR MODAL */}
+
+      {showGenerateModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 animate-fade-in font-sans">
+          <div className="w-full max-w-lg bg-[#131927] border border-blue-500/40 rounded-3xl shadow-2xl p-6 space-y-5 text-xs">
+            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-blue-400" />
+                Compile On-Demand D-Mart Analytics Report
+              </h3>
+              <button onClick={() => setShowGenerateModal(false)} className="text-slate-400 hover:text-white">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleGenerateNewReport} className="space-y-4 font-mono">
+              <div>
+                <label className="block font-semibold text-slate-300 mb-1">Report Title *</label>
+                <input
+                  type="text"
+                  required
+                  value={genFormData.title}
+                  onChange={(e) => setGenFormData({ ...genFormData, title: e.target.value })}
+                  className="w-full p-2.5 bg-slate-900 border border-slate-800 rounded-xl text-slate-100 focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-slate-300 mb-1">Row Category Filter</label>
+                  <select
+                    value={genFormData.categoryFilter}
+                    onChange={(e) => setGenFormData({ ...genFormData, categoryFilter: e.target.value })}
+                    className="w-full p-2.5 bg-slate-900 border border-slate-800 rounded-xl text-slate-100 focus:outline-none"
+                  >
+                    <option value="All D-Mart Rows (1 - 4)">All D-Mart Rows (1 – 4)</option>
+                    <option value="Row 1 Side A (Milk & Dairy)">Row 1 Side A (Milk & Dairy)</option>
+                    <option value="Row 1 Side B (Snacks)">Row 1 Side B (Snacks)</option>
+                    <option value="Row 2 Side A (Cooking Staples)">Row 2 Side A (Cooking Staples)</option>
+                    <option value="Row 2 Side B (Utensils)">Row 2 Side B (Utensils)</option>
+                    <option value="Row 3 Side A (Books & Stationery)">Row 3 Side A (Books & Stationery)</option>
+                    <option value="Row 3 Side B (Face Wash & Soaps)">Row 3 Side B (Face Wash & Soaps)</option>
+                    <option value="Row 4 (Electronics & Accessories)">Row 4 (Electronics & Accessories)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-300 mb-1">Report Period Type</label>
+                  <select
+                    value={genFormData.type}
+                    onChange={(e) => setGenFormData({ ...genFormData, type: e.target.value })}
+                    className="w-full p-2.5 bg-slate-900 border border-slate-800 rounded-xl text-slate-100 focus:outline-none"
+                  >
+                    <option value="daily">Daily Report (24 Hours)</option>
+                    <option value="monthly">Monthly Executive Report (30 Days)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-slate-300 mb-1">Date Target</label>
+                  <input
+                    type="date"
+                    value={genFormData.dateRange}
+                    onChange={(e) => setGenFormData({ ...genFormData, dateRange: e.target.value })}
+                    className="w-full p-2.5 bg-slate-900 border border-slate-800 rounded-xl text-slate-100 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-300 mb-1">Download Format</label>
+                  <select
+                    value={genFormData.format}
+                    onChange={(e) => setGenFormData({ ...genFormData, format: e.target.value })}
+                    className="w-full p-2.5 bg-slate-900 border border-slate-800 rounded-xl text-slate-100 focus:outline-none"
+                  >
+                    <option value="csv">CSV / Excel Spreadsheet (.csv)</option>
+                    <option value="json">JSON Raw Dataset (.json)</option>
+                    <option value="txt">Formatted Document (.txt)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex gap-2 pt-3 border-t border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => setShowGenerateModal(false)}
+                  className="flex-1 py-2.5 bg-slate-800 text-slate-300 font-semibold rounded-xl"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isGenerating}
+                  className="flex-1 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-xl shadow flex items-center justify-center gap-2"
+                >
+                  {isGenerating ? (
+                    <>
+                      <Sparkles className="w-4 h-4 animate-spin" /> Compiling Report...
+                    </>
+                  ) : (
+                    <>
+                      <Download className="w-4 h-4" /> Compile & Download Report
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
+
