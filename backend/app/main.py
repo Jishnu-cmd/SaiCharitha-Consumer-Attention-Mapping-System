@@ -21,7 +21,7 @@ from app.db.session import engine, Base
 # Create tables
 Base.metadata.create_all(bind=engine)
 
-# Ensure columns exist on SQLite users table if database was created earlier
+# Ensure columns exist on SQLite users table and seed D-Mart Superstore
 with engine.connect() as conn:
     for col_def in [
         "ALTER TABLE users ADD COLUMN phone VARCHAR",
@@ -32,7 +32,14 @@ with engine.connect() as conn:
             conn.execute(text(col_def))
         except Exception:
             pass
+    try:
+        res = conn.execute(text("SELECT COUNT(*) FROM stores")).scalar()
+        if res == 0:
+            conn.execute(text("INSERT INTO stores (name, location, city, state, address, cameras_count, is_active) VALUES ('D-Mart Flagship Superstore', 'Powai', 'Mumbai', 'Maharashtra', 'D-Mart Central, Sector 15, Powai, Mumbai 400076', 24, 1)"))
+    except Exception:
+        pass
     conn.commit()
+
 
 
 app = FastAPI(

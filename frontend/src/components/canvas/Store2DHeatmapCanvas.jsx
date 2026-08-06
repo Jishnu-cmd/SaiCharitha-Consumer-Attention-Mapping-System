@@ -46,12 +46,14 @@ export default function Store2DHeatmapCanvas({ points = [] }) {
 
     // Shelves / Aisles
     const storeShelves = [
-      { x: 180, y: 100, w: 80, h: 220, label: 'AISLE 1 - BEVERAGES' },
-      { x: 300, y: 100, w: 80, h: 220, label: 'AISLE 2 - SNACKS' },
-      { x: 420, y: 100, w: 80, h: 220, label: 'AISLE 3 - CARE' },
-      { x: 560, y: 80, w: 140, h: 100, label: 'PROMOTIONAL ENDCAP' },
-      { x: 560, y: height - 120, w: 140, h: 80, label: 'CHECKOUT COUNTERS' },
+      { x: 140, y: 100, w: 85, h: 220, label: 'AISLE 1: BEVERAGES' },
+      { x: 270, y: 100, w: 85, h: 220, label: 'AISLE 2: PACKAGED SNACKS' },
+      { x: 400, y: 100, w: 85, h: 220, label: 'AISLE 3: PERSONAL CARE' },
+      { x: 530, y: 100, w: 85, h: 220, label: 'AISLE 4: STAPLES & GRAINS' },
+      { x: 650, y: 80, w: 120, h: 100, label: 'PROMOTIONAL ENDCAP' },
+      { x: 270, y: height - 100, w: 350, h: 60, label: 'D-MART CHECKOUT COUNTERS 1-8' },
     ];
+
 
     storeShelves.forEach((s) => {
       ctx.fillStyle = 'rgba(30, 41, 59, 0.8)';

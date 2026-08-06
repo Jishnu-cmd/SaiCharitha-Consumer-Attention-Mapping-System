@@ -1,63 +1,35 @@
 // Central Data Service for Application CRUD Operations (Stores, Tasks, Recommendations)
 
-const STORES_STORAGE_KEY = 'retail_stores_v3';
-const TASKS_STORAGE_KEY = 'retail_worker_tasks_v2';
-const RECS_STORAGE_KEY = 'retail_ai_recs_v2';
+const STORES_STORAGE_KEY = 'retail_stores_dmart_v4';
+const TASKS_STORAGE_KEY = 'retail_worker_tasks_dmart_v3';
+const RECS_STORAGE_KEY = 'retail_ai_recs_dmart_v3';
 
-// INITIAL SEED STORES
+// SINGLE STORE DEFINITION: D-MART FLAGSHIP SUPERSTORE
 const INITIAL_STORES = [
   {
-    id: 'st-1',
-    name: 'Flagship Seattle Center',
-    location: 'Seattle, WA',
-    address: '400 Pine St, Seattle, WA 98101',
-    camerasCount: 12,
-    shelvesCount: 34,
-    activeVisitors: 142,
-    attentionScore: 89.4,
+    id: 'st-dmart-1',
+    name: 'D-Mart Flagship Superstore',
+    location: 'Mumbai, Maharashtra',
+    address: 'D-Mart Central, Sector 15, Powai, Mumbai 400076',
+    camerasCount: 24,
+    shelvesCount: 48,
+    activeVisitors: 284,
+    attentionScore: 94.2,
     status: 'Active',
-  },
-  {
-    id: 'st-2',
-    name: 'Downtown Austin Hub',
-    location: 'Austin, TX',
-    address: '600 Congress Ave, Austin, TX 78701',
-    camerasCount: 8,
-    shelvesCount: 22,
-    activeVisitors: 88,
-    attentionScore: 82.1,
-    status: 'Active',
-  },
-  {
-    id: 'st-3',
-    name: 'Westside San Francisco',
-    location: 'San Francisco, CA',
-    address: '865 Market St, San Francisco, CA 94103',
-    camerasCount: 10,
-    shelvesCount: 28,
-    activeVisitors: 94,
-    attentionScore: 78.5,
-    status: 'Active',
-  },
-  {
-    id: 'st-4',
-    name: 'SoHo New York Store',
-    location: 'New York, NY',
-    address: '520 Broadway, New York, NY 10012',
-    camerasCount: 14,
-    shelvesCount: 40,
-    activeVisitors: 165,
-    attentionScore: 91.2,
-    status: 'Active',
-  },
+    storeManager: 'Rajesh Kumar (General Manager)',
+    contactPhone: '+91 98200 12345',
+    areaSqFt: '28,500 sq ft',
+    blueprintVersion: 'D-Mart Architectural CAD Layout v4.2',
+  }
 ];
 
-// INITIAL SEED TASKS
+// INITIAL SEED TASKS FOR D-MART WORKERS
 const INITIAL_TASKS = [
   {
     id: 'tsk-101',
-    title: 'Move "Organic Juice 1L" to Eye-Level Shelf B3',
-    store: 'Store #101 (Flagship Seattle)',
+    title: 'Move "Organic Cold Brew Coffee" to Eye-Level Shelf B2',
+    store: 'D-Mart Flagship Superstore',
+
     aisle: 'Aisle 1 - Beverages',
     priority: 'High',
     status: 'Pending',

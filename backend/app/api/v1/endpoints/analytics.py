@@ -51,11 +51,10 @@ def get_dashboard_analytics(db: Session = Depends(get_db)):
     ]
 
     store_comparison = [
-        {"store": "Flagship Downtown", "footfall": 4200, "attention": 84.5, "dwell_min": 14.2},
-        {"store": "Metro Hypermarket", "footfall": 3800, "attention": 79.2, "dwell_min": 12.8},
-        {"store": "Westside Mall Outlet", "footfall": 2900, "attention": 81.0, "dwell_min": 11.5},
-        {"store": "Suburban Center", "footfall": 2100, "attention": 72.4, "dwell_min": 9.4},
+        {"store": "D-Mart Flagship Superstore (Powai)", "footfall": 4820, "attention": 94.2, "dwell_min": 15.8},
+        {"store": "D-Mart Express Counter 1", "footfall": 1950, "attention": 88.4, "dwell_min": 8.5},
     ]
+
 
     shelf_engagement = [
         {"shelf": "Shelf A1 (Eye Level)", "attention": 92.4, "occupancy": 95.0, "pickups": 890},

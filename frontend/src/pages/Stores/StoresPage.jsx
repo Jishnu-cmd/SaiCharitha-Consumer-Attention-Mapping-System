@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Store, MapPin, Camera, Layers, Users, Plus, Search, Edit3, Trash2, BarChart2, Eye, X, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getStores, createStore, updateStore, deleteStore } from '../../services/dataService';
+import StoreBlueprintCanvas from '../../components/canvas/StoreBlueprintCanvas';
+
 
 export default function StoresPage() {
   const [stores, setStores] = useState([]);
@@ -219,9 +221,11 @@ export default function StoresPage() {
                 </button>
               </div>
             </div>
-          </div>
-        ))}
       </div>
+
+      {/* D-Mart Architectural CAD Blueprint Visualizer */}
+      <StoreBlueprintCanvas showCameras={true} showHeatmap={true} showPaths={true} />
+
 
       {/* CREATE MODAL */}
       {showAddModal && (
