@@ -221,10 +221,14 @@ export default function StoresPage() {
                 </button>
               </div>
             </div>
+          </div>
+        ))}
       </div>
+
 
       {/* D-Mart Architectural CAD Blueprint Visualizer */}
       <StoreBlueprintCanvas showCameras={true} showHeatmap={true} showPaths={true} />
+
 
 
       {/* CREATE MODAL */}
