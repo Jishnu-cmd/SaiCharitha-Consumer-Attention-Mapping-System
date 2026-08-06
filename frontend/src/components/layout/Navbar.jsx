@@ -14,7 +14,7 @@ export default function Navbar() {
   const { unreadCount } = useNotifications();
   const navigate = useNavigate();
 
-  const [selectedStore, setSelectedStore] = useState('Store #101 (Flagship Seattle)');
+  const [selectedStore, setSelectedStore] = useState('D-Mart Flagship Superstore');
   const [showStoreDropdown, setShowStoreDropdown] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showAccentPicker, setShowAccentPicker] = useState(false);
@@ -23,11 +23,10 @@ export default function Navbar() {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
   const stores = [
-    'Store #101 (Flagship Seattle)',
-    'Store #102 (Downtown Austin)',
-    'Store #103 (Westside San Francisco)',
-    'Store #104 (SoHo New York)',
+    'D-Mart Flagship Superstore',
+    'D-Mart Express Counter 1',
   ];
+
 
   const roleColors = {
     'Admin': 'bg-purple-500/10 text-purple-400 border-purple-500/20',

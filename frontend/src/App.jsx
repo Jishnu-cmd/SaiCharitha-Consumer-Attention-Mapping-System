@@ -42,9 +42,9 @@ const ProtectedManagerLayout = ({ children }) => {
       <div className="flex-1 flex flex-col min-w-0">
         <Navbar />
         <main className="flex-1 p-4 md:p-6 overflow-y-auto space-y-4">
-          <Breadcrumbs />
           {children}
         </main>
+
       </div>
     </div>
   );
