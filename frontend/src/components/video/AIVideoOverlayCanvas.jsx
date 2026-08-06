@@ -435,16 +435,55 @@ export default function AIVideoOverlayCanvas({ videoUrl, isAnalyzed, onUpdateLiv
             ctx.strokeStyle = '#FFFFFF';
             ctx.stroke();
 
-            // Label Header
-            const labelWidth = Math.max(w, 130);
+            // Directional Movement Vector Arrow & Compass Tag
+            const vx = person.vx || 0;
+            const vy = person.vy || 0;
+            const speedPx = Math.sqrt(vx * vx + vy * vy);
+            const speedMps = (0.3 + Math.min(0.5, speedPx * 0.03)).toFixed(2);
+
+            let compassHeading = 'Browsing (0.3 m/s)';
+            let dirSymbol = '•';
+
+            if (speedPx > 0.8) {
+              const angle = (Math.atan2(vy, vx) * (180 / Math.PI) + 360) % 360;
+              if (22.5 <= angle && angle < 67.5) { compassHeading = 'SE ↘'; dirSymbol = '↘'; }
+              else if (67.5 <= angle && angle < 112.5) { compassHeading = 'S ⬇'; dirSymbol = '⬇'; }
+              else if (112.5 <= angle && angle < 157.5) { compassHeading = 'SW ↙'; dirSymbol = '↙'; }
+              else if (157.5 <= angle && angle < 202.5) { compassHeading = 'W ⬅'; dirSymbol = '⬅'; }
+              else if (202.5 <= angle && angle < 247.5) { compassHeading = 'NW ↖'; dirSymbol = '↖'; }
+              else if (247.5 <= angle && angle < 292.5) { compassHeading = 'N ⬆'; dirSymbol = '⬆'; }
+              else if (292.5 <= angle && angle < 337.5) { compassHeading = 'NE ↗'; dirSymbol = '↗'; }
+              else { compassHeading = 'E ➡'; dirSymbol = '➡'; }
+            }
+
+            // Directional Movement Vector Line & Arrowhead
+            const arrowLen = Math.max(35, speedPx * 12);
+            const arrowEndX = headX + (speedPx > 0.5 ? (vx / speedPx) * arrowLen : 15);
+            const arrowEndY = headY + (speedPx > 0.5 ? (vy / speedPx) * arrowLen : 0);
+
+            ctx.beginPath();
+            ctx.moveTo(headX, headY);
+            ctx.lineTo(arrowEndX, arrowEndY);
+            ctx.strokeStyle = '#38BDF8';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(arrowEndX, arrowEndY, 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#38BDF8';
+            ctx.fill();
+
+            // Label Header with Direction Compass & Speed
+            const labelWidth = Math.max(w, 150);
             ctx.fillStyle = person.color;
-            ctx.fillRect(x, y - 24, labelWidth, 24);
+            ctx.fillRect(x, y - 26, labelWidth, 26);
             ctx.fillStyle = '#FFFFFF';
             ctx.font = 'bold 10px font-mono system-ui';
-            ctx.fillText(`${person.id} • ${person.score}% Conf`, x + 6, y - 8);
+            ctx.fillText(`${person.id} • ${dirSymbol} ${compassHeading} • ${speedMps} m/s`, x + 6, y - 9);
           }
         });
       }
+
 
       animationFrameId = requestAnimationFrame(runDetection);
     };

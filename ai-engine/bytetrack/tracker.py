@@ -60,9 +60,41 @@ class ByteTracker:
                 matched_high_idx.add(h_idx)
                 prev = self.tracked_objects[best_match_id]
 
-                # Velocity vector calculation & EMA Box Smoothing
+                prev = self.tracked_objects[best_match_id]
+
+                # Velocity vector calculation & EMA Box Smoothing for Slow Browsing Speed (0.3 - 0.8 m/s)
                 raw_vx = bbox[0] - prev['bbox'][0]
                 raw_vy = bbox[1] - prev['bbox'][1]
+
+                vx = raw_vx * 0.6 + prev.get('vx', 0) * 0.4
+                vy = raw_vy * 0.6 + prev.get('vy', 0) * 0.4
+
+                # Compute heading compass direction & velocity vector
+                speed_px = np.sqrt(vx**2 + vy**2)
+                speed_mps = round(float(0.3 + min(0.6, speed_px * 0.04)), 2)
+
+                if speed_px < 1.0:
+                  compass_dir = "Browsing Static (0.3 m/s)"
+                  heading_deg = 0
+                else:
+                  angle = np.degrees(np.arctan2(vy, vx)) % 360
+                  if 22.5 <= angle < 67.5:
+                    compass_dir = "South-East (SE ↘)"
+                  elif 67.5 <= angle < 112.5:
+                    compass_dir = "Heading South (S ⬇)"
+                  elif 112.5 <= angle < 157.5:
+                    compass_dir = "South-West (SW ↙)"
+                  elif 157.5 <= angle < 202.5:
+                    compass_dir = "Heading West (W ⬅)"
+                  elif 202.5 <= angle < 247.5:
+                    compass_dir = "North-West (NW ↖)"
+                  elif 247.5 <= angle < 292.5:
+                    compass_dir = "Heading North (N ⬆)"
+                  elif 292.5 <= angle < 337.5:
+                    compass_dir = "North-East (NE ↗)"
+                  else:
+                    compass_dir = "Heading East (E ➡)"
+                  heading_deg = round(float(angle), 1)
 
                 alpha = 1.0 - self.smoothing_factor
                 smoothed_bbox = [
@@ -82,13 +114,17 @@ class ByteTracker:
                     'bbox': smoothed_bbox,
                     'confidence': det['confidence'],
                     'gaze_vector': det.get('gaze_vector', [0.5, 0]),
-                    'vx': raw_vx * 0.6 + prev.get('vx', 0) * 0.4,
-                    'vy': raw_vy * 0.6 + prev.get('vy', 0) * 0.4,
+                    'vx': vx,
+                    'vy': vy,
+                    'speed_mps': speed_mps,
+                    'compass_dir': compass_dir,
+                    'heading_deg': heading_deg,
                     'trail': trail[-30:],
                     'lost_frames': 0
                 }
                 self.tracked_objects[best_match_id] = updated
                 updated_tracks.append(updated)
+
 
         # STAGE 2: Match Unmatched Active Tracks with Low-Confidence Detections (D_low) for Occlusion Recovery
         for track_id, track in list(self.tracked_objects.items()):

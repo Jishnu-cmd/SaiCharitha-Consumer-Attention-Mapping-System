@@ -64,7 +64,8 @@ export default function StoreBlueprintCanvas({ showCameras = true, showHeatmap =
     let step = 0;
 
     const renderBlueprint = () => {
-      step += 0.03;
+      step += 0.015; // Slow realistic browsing pace (0.4 m/s)
+
 
       // 1. Technical CAD Navy Background
       ctx.fillStyle = '#060B18';
