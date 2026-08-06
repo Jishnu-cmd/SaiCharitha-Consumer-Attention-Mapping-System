@@ -43,11 +43,10 @@ def get_dashboard_analytics(db: Session = Depends(get_db)):
     ]
 
     product_distribution = [
-        {"category": "Beverages", "count": 420, "share": 24},
-        {"category": "Packaged Snacks", "count": 580, "share": 32},
-        {"category": "Personal Care", "count": 310, "share": 17},
-        {"category": "Dairy & Frozen", "count": 290, "share": 16},
-        {"category": "Electronics & Accessories", "count": 190, "share": 11},
+        {"category": "Row 1: Dairy & Snacks", "count": 680, "share": 34},
+        {"category": "Row 2: Cooking Items & Utensils", "count": 420, "share": 21},
+        {"category": "Row 3: Books, Stationery & Hygiene", "count": 480, "share": 24},
+        {"category": "Row 4: Electronics & Accessories", "count": 420, "share": 21},
     ]
 
     store_comparison = [
@@ -55,13 +54,15 @@ def get_dashboard_analytics(db: Session = Depends(get_db)):
         {"store": "D-Mart Express Counter 1", "footfall": 1950, "attention": 88.4, "dwell_min": 8.5},
     ]
 
-
     shelf_engagement = [
-        {"shelf": "Shelf A1 (Eye Level)", "attention": 92.4, "occupancy": 95.0, "pickups": 890},
-        {"shelf": "Shelf A2 (Chest Level)", "attention": 84.1, "occupancy": 88.0, "pickups": 650},
-        {"shelf": "Shelf B1 (Promotional Endcap)", "attention": 88.9, "occupancy": 92.0, "pickups": 780},
-        {"shelf": "Shelf C3 (Bottom Level)", "attention": 48.2, "occupancy": 75.0, "pickups": 210},
+        {"shelf": "Row 1 Side A (Milk & Dairy)", "attention": 94.2, "occupancy": 96.0, "pickups": 920},
+        {"shelf": "Row 1 Side B (Snacks & Chips)", "attention": 91.5, "occupancy": 94.0, "pickups": 860},
+        {"shelf": "Row 2 Side B (Utensils: Knives/Lighters)", "attention": 86.4, "occupancy": 88.0, "pickups": 640},
+        {"shelf": "Row 3 Side A (Books & Stationery)", "attention": 82.1, "occupancy": 84.0, "pickups": 580},
+        {"shelf": "Row 3 Side B (Face Wash & Soaps)", "attention": 88.9, "occupancy": 91.0, "pickups": 750},
+        {"shelf": "Row 4 (Electronics: Earphones/Powerbanks)", "attention": 95.8, "occupancy": 98.0, "pickups": 990},
     ]
+
 
     camera_health_summary = [
         {"status": "Online", "count": active_cameras},

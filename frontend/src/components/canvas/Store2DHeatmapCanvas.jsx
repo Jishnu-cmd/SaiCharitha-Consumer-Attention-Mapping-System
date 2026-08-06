@@ -44,15 +44,15 @@ export default function Store2DHeatmapCanvas({ points = [] }) {
     ctx.font = '10px Inter, sans-serif';
     ctx.fillText('MAIN ENTRANCE', 30, height - 45);
 
-    // Shelves / Aisles
+    // Shelves / Rows
     const storeShelves = [
-      { x: 140, y: 100, w: 85, h: 220, label: 'AISLE 1: BEVERAGES' },
-      { x: 270, y: 100, w: 85, h: 220, label: 'AISLE 2: PACKAGED SNACKS' },
-      { x: 400, y: 100, w: 85, h: 220, label: 'AISLE 3: PERSONAL CARE' },
-      { x: 530, y: 100, w: 85, h: 220, label: 'AISLE 4: STAPLES & GRAINS' },
-      { x: 650, y: 80, w: 120, h: 100, label: 'PROMOTIONAL ENDCAP' },
-      { x: 270, y: height - 100, w: 350, h: 60, label: 'D-MART CHECKOUT COUNTERS 1-8' },
+      { x: 130, y: 100, w: 120, h: 220, label: 'ROW 1: DAIRY (A) / SNACKS (B)' },
+      { x: 280, y: 100, w: 120, h: 220, label: 'ROW 2: COOKING (A) / UTENSILS (B)' },
+      { x: 430, y: 100, w: 120, h: 220, label: 'ROW 3: BOOKS (A) / HYGIENE (B)' },
+      { x: 580, y: 100, w: 120, h: 220, label: 'ROW 4: ELECTRONICS (BOTH SIDES)' },
+      { x: 280, y: height - 100, w: 420, h: 60, label: 'D-MART EXPRESS CHECKOUT COUNTERS 1-8' },
     ];
+
 
 
     storeShelves.forEach((s) => {

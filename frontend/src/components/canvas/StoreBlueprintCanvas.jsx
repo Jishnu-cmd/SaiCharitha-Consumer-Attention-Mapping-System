@@ -12,23 +12,46 @@ export default function StoreBlueprintCanvas({ showCameras = true, showHeatmap =
 
   // D-Mart Blueprint Camera Positions & Field of View Cones
   const dmartCameras = [
-    { id: 'CAM-01', name: 'Main Entrance Gate A', x: 80, y: 540, angle: -Math.PI / 4, color: '#3B82F6' },
-    { id: 'CAM-02', name: 'Aisle 1 - Beverages', x: 220, y: 120, angle: Math.PI / 3, color: '#10B981' },
-    { id: 'CAM-03', name: 'Aisle 2 - Snacks', x: 380, y: 120, angle: Math.PI / 3, color: '#F59E0B' },
-    { id: 'CAM-04', name: 'Aisle 3 - Personal Care', x: 540, y: 120, angle: Math.PI / 3, color: '#A855F7' },
-    { id: 'CAM-05', name: 'Aisle 4 - Staples & Grains', x: 700, y: 120, angle: Math.PI / 3, color: '#EC4899' },
-    { id: 'CAM-06', name: 'Promotional Endcap', x: 840, y: 260, angle: -Math.PI / 2, color: '#06B6D4' },
-    { id: 'CAM-07', name: 'Checkout Counters 1-4', x: 300, y: 480, angle: -Math.PI / 3, color: '#E11D48' },
-    { id: 'CAM-08', name: 'Checkout Counters 5-8', x: 620, y: 480, angle: -Math.PI / 3, color: '#6366F1' },
+    { id: 'CAM-01', name: 'Entrance Gate A', x: 80, y: 540, angle: -Math.PI / 4, color: '#3B82F6' },
+    { id: 'CAM-02', name: 'Row 1 - Dairy & Snacks', x: 190, y: 120, angle: Math.PI / 3, color: '#10B981' },
+    { id: 'CAM-03', name: 'Row 2 - Staples & Utensils', x: 380, y: 120, angle: Math.PI / 3, color: '#F59E0B' },
+    { id: 'CAM-04', name: 'Row 3 - Books & Personal Care', x: 570, y: 120, angle: Math.PI / 3, color: '#A855F7' },
+    { id: 'CAM-05', name: 'Row 4 - Electronics (Both Sides)', x: 760, y: 120, angle: Math.PI / 3, color: '#EC4899' },
+    { id: 'CAM-06', name: 'Checkout Counters 1-8', x: 450, y: 480, angle: -Math.PI / 3, color: '#6366F1' },
   ];
 
-  // D-Mart Aisle & Shelf Blueprint Rectangles
-  const blueprintAisles = [
-    { id: 'Aisle 1', label: 'AISLE 1: BEVERAGES & DAIRY', x: 160, y: 140, w: 90, h: 260, sub: 'Shelf B1-B4' },
-    { id: 'Aisle 2', label: 'AISLE 2: PACKAGED SNACKS', x: 320, y: 140, w: 90, h: 260, sub: 'Shelf S1-S6' },
-    { id: 'Aisle 3', label: 'AISLE 3: PERSONAL CARE & COSMETICS', x: 480, y: 140, w: 90, h: 260, sub: 'Shelf C1-C5' },
-    { id: 'Aisle 4', label: 'AISLE 4: STAPLES, GRAINS & PULSES', x: 640, y: 140, w: 90, h: 260, sub: 'Shelf G1-G8' },
+  // D-Mart 4-Row Bilateral Blueprint Layout
+  const dmartRows = [
+    {
+      rowId: 'Row 1',
+      title: 'ROW 1',
+      x: 130, y: 140, w: 140, h: 260,
+      sideA: { title: 'SIDE A: MILK & DAIRY', items: 'Milk, Curd, Butter, Paneer, Ghee', color: '#10B981' },
+      sideB: { title: 'SIDE B: SNACKS', items: 'Biscuits, Chips, Namkeen, Cookies', color: '#F59E0B' }
+    },
+    {
+      rowId: 'Row 2',
+      title: 'ROW 2',
+      x: 320, y: 140, w: 140, h: 260,
+      sideA: { title: 'SIDE A: COOKING ITEMS', items: 'Rice, Rice Flour, Atta, Pulses', color: '#EAB308' },
+      sideB: { title: 'SIDE B: UTENSILES', items: 'Knives, Gas Lighters, Boards, Tools', color: '#EF4444' }
+    },
+    {
+      rowId: 'Row 3',
+      title: 'ROW 3',
+      x: 510, y: 140, w: 140, h: 260,
+      sideA: { title: 'SIDE A: BOOKS & STATIONERY', items: 'Notebooks, Pens, Pencils, Registers', color: '#3B82F6' },
+      sideB: { title: 'SIDE B: HYGIENE & SOAPS', items: 'Face Wash, Soaps, Detergents, Cleaners', color: '#A855F7' }
+    },
+    {
+      rowId: 'Row 4',
+      title: 'ROW 4',
+      x: 700, y: 140, w: 140, h: 260,
+      sideA: { title: 'SIDE A: ELECTRONICS', items: 'Earphones, Speakers, Powerbanks', color: '#EC4899' },
+      sideB: { title: 'SIDE B: GADGET ACCESSORIES', items: 'Chargers, USB Cables, Accessories', color: '#06B6D4' }
+    }
   ];
+
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -106,50 +129,84 @@ export default function StoreBlueprintCanvas({ showCameras = true, showHeatmap =
       ctx.font = 'bold 11px font-mono system-ui';
       ctx.fillText('MAIN EXIT (GATE B)', w - 170, h - 65);
 
-      // 4. Draw Aisle Shelf Structural Blocks
-      blueprintAisles.forEach((aisle) => {
-        const isSelected = activeAisle === 'All Aisles' || activeAisle === aisle.id;
-        const opacity = isSelected ? 1 : 0.4;
+      // 4. Draw D-Mart 4 Double-Sided Blueprint Rows (Sides A & B)
+      dmartRows.forEach((row) => {
+        const isSelected = activeAisle === 'All Aisles' || activeAisle === row.rowId;
+        const opacity = isSelected ? 1 : 0.35;
 
-        ctx.fillStyle = `rgba(30, 58, 138, ${0.45 * opacity})`;
-        ctx.strokeStyle = isSelected ? '#60A5FA' : '#1E3A8A';
+        // Main Row Outer Frame
+        ctx.fillStyle = `rgba(15, 23, 42, ${0.85 * opacity})`;
+        ctx.strokeStyle = isSelected ? '#38BDF8' : '#1E293B';
         ctx.lineWidth = isSelected ? 2 : 1;
-        ctx.fillRect(aisle.x, aisle.y, aisle.w, aisle.h);
-        ctx.strokeRect(aisle.x, aisle.y, aisle.w, aisle.h);
+        ctx.fillRect(row.x, row.y, row.w, row.h);
+        ctx.strokeRect(row.x, row.y, row.w, row.h);
 
-        // Cross-hatching pattern for blueprint shelf structures
-        ctx.strokeStyle = `rgba(59, 130, 246, ${0.15 * opacity})`;
+        // Header Row Title
+        ctx.fillStyle = isSelected ? '#F8FAFC' : '#64748B';
+        ctx.font = 'bold 11px font-mono system-ui';
+        ctx.fillText(row.title, row.x + 8, row.y + 18);
+
+        // Center Divider Line separating Side A and Side B
+        const halfWidth = (row.w - 12) / 2;
+        ctx.strokeStyle = `rgba(148, 163, 184, ${0.4 * opacity})`;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(row.x + halfWidth + 6, row.y + 26);
+        ctx.lineTo(row.x + halfWidth + 6, row.y + row.h - 8);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // --- SIDE A (LEFT SIDE) ---
+        const sideAX = row.x + 4;
+        const sideAY = row.y + 26;
+        const sideAH = row.h - 32;
+
+        ctx.fillStyle = `${row.sideA.color}15`;
+        ctx.strokeStyle = `${row.sideA.color}88`;
         ctx.lineWidth = 1;
-        for (let y = aisle.y + 15; y < aisle.y + aisle.h; y += 15) {
-          ctx.beginPath();
-          ctx.moveTo(aisle.x, y);
-          ctx.lineTo(aisle.x + aisle.w, y);
-          ctx.stroke();
-        }
+        ctx.fillRect(sideAX, sideAY, halfWidth, sideAH);
+        ctx.strokeRect(sideAX, sideAY, halfWidth, sideAH);
 
-        // Aisle Label & Sub-text
-        ctx.fillStyle = isSelected ? '#FFFFFF' : '#94A3B8';
-        ctx.font = 'bold 10px font-mono system-ui';
-        ctx.fillText(aisle.id, aisle.x + 8, aisle.y + 22);
+        ctx.fillStyle = row.sideA.color;
+        ctx.font = 'bold 8.5px font-mono system-ui';
+        ctx.fillText(row.sideA.title, sideAX + 3, sideAY + 14);
 
-        ctx.fillStyle = isSelected ? '#93C5FD' : '#64748B';
-        ctx.font = '9px font-mono system-ui';
-        ctx.fillText(aisle.sub, aisle.x + 8, aisle.y + 36);
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '7.5px font-mono system-ui';
+        const itemsA = row.sideA.items.split(', ');
+        itemsA.forEach((itm, i) => {
+          if (sideAY + 30 + i * 16 < sideAY + sideAH - 5) {
+            ctx.fillText(`• ${itm}`, sideAX + 3, sideAY + 30 + i * 16);
+          }
+        });
+
+        // --- SIDE B (RIGHT SIDE) ---
+        const sideBX = row.x + halfWidth + 8;
+        const sideBY = row.y + 26;
+        const sideBH = row.h - 32;
+
+        ctx.fillStyle = `${row.sideB.color}15`;
+        ctx.strokeStyle = `${row.sideB.color}88`;
+        ctx.lineWidth = 1;
+        ctx.fillRect(sideBX, sideBY, halfWidth, sideBH);
+        ctx.strokeRect(sideBX, sideBY, halfWidth, sideBH);
+
+        ctx.fillStyle = row.sideB.color;
+        ctx.font = 'bold 8.5px font-mono system-ui';
+        ctx.fillText(row.sideB.title, sideBX + 3, sideBY + 14);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '7.5px font-mono system-ui';
+        const itemsB = row.sideB.items.split(', ');
+        itemsB.forEach((itm, i) => {
+          if (sideBY + 30 + i * 16 < sideBY + sideBH - 5) {
+            ctx.fillText(`• ${itm}`, sideBX + 3, sideBY + 30 + i * 16);
+          }
+        });
       });
 
-      // 5. Promotional Endcap & Checkout Counter Blueprint Blocks
-      // Promotional Endcap
-      ctx.fillStyle = 'rgba(245, 158, 11, 0.15)';
-      ctx.strokeStyle = '#F59E0B';
-      ctx.lineWidth = 1.5;
-      ctx.fillRect(770, 140, 160, 110);
-      ctx.strokeRect(770, 140, 160, 110);
+      // 5. Checkout Counters 1 - 8
 
-      ctx.fillStyle = '#FBBF24';
-      ctx.font = 'bold 10px font-mono system-ui';
-      ctx.fillText('PROMOTIONAL ENDCAP ZONE', 780, 170);
-
-      // Checkout Counters 1 - 8
       ctx.fillStyle = 'rgba(99, 102, 241, 0.2)';
       ctx.strokeStyle = '#6366F1';
       ctx.lineWidth = 2;
@@ -336,19 +393,20 @@ export default function StoreBlueprintCanvas({ showCameras = true, showHeatmap =
           </label>
 
           <div className="flex items-center gap-2">
-            <span className="text-slate-400">Aisle Filter:</span>
+            <span className="text-slate-400">Row Filter:</span>
             <select
               value={activeAisle}
               onChange={(e) => setActiveAisle(e.target.value)}
-              className="bg-slate-900 border border-slate-700 text-slate-200 text-xs px-2 py-1 rounded-lg focus:outline-none"
+              className="bg-slate-900 border border-slate-700 text-slate-200 text-xs px-2 py-1 rounded-lg focus:outline-none font-bold"
             >
-              <option value="All Aisles">All D-Mart Aisles</option>
-              <option value="Aisle 1">Aisle 1 (Beverages)</option>
-              <option value="Aisle 2">Aisle 2 (Snacks)</option>
-              <option value="Aisle 3">Aisle 3 (Personal Care)</option>
-              <option value="Aisle 4">Aisle 4 (Staples & Grains)</option>
+              <option value="All Aisles">All D-Mart Rows (1 – 4)</option>
+              <option value="Row 1">Row 1: Dairy (Side A) & Snacks (Side B)</option>
+              <option value="Row 2">Row 2: Cooking Items (Side A) & Utensils (Side B)</option>
+              <option value="Row 3">Row 3: Books/Stationery (Side A) & Soaps/Hygiene (Side B)</option>
+              <option value="Row 4">Row 4: Electronics & Gadgets (Both Sides)</option>
             </select>
           </div>
+
         </div>
       </div>
 

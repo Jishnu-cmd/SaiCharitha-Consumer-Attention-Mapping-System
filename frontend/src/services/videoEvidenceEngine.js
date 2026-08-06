@@ -164,84 +164,89 @@ export function generateVideoEvidenceReport(videoObj) {
     });
   }
 
-  // Customer Shopping Journeys & Behavioral Pathways
+  // Customer Shopping Journeys strictly matching D-Mart 4-Row Bilateral Layout
   const customerJourneys = [
     {
       customerId: 'Customer #1',
-      persona: 'Targeted Quick Buyer',
+      persona: 'Targeted Dairy & Grocery Buyer',
       personaColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-      totalDwellSec: 54,
-      avgSpeed: '1.2 m/s (Fast Walk)',
-      gazeFocusZone: 'Eye Level - Shelf 3 (72% Gaze Fixation)',
+      totalDwellSec: 52,
+      avgSpeed: '1.1 m/s (Direct Pathway)',
+      gazeFocusZone: 'Row 1 Side A: Milk & Curd (78% Gaze Fixation)',
       pathwayNodes: [
-        { time: '00:04', location: 'Store Entrance A', action: 'Entered Store', badge: 'Entry' },
-        { time: '00:12', location: 'Beverages Aisle 1 (Shelf B2)', action: 'Stopped & Examined Cold Brew Coffee', badge: 'Dwell 24s' },
-        { time: '00:26', location: 'Beverages Aisle 1', action: 'Picked Organic Cold Brew 350ml', badge: 'Item Picked' },
+        { time: '00:04', location: 'D-Mart Entrance Gate A', action: 'Entered Store', badge: 'Entry' },
+        { time: '00:12', location: 'Row 1 Side A: Dairy Section', action: 'Gaze Fixed on Fresh Milk 1L & Butter', badge: 'Gaze Focus' },
+        { time: '00:24', location: 'Row 1 Side A: Dairy Section', action: 'Hand-Reach & Picked Amul Butter 500g', badge: 'Item Picked' },
+        { time: '00:36', location: 'Row 1 Side A: Dairy Section', action: 'Picked Fresh Curd 400g Pouch', badge: 'Item Picked' },
         { time: '00:48', location: 'Checkout Counter 1', action: 'Completed Payment', badge: 'Checkout' }
       ],
       basketItems: [
-        { name: 'Organic Cold Brew Coffee 350ml', category: 'Beverages', price: '$4.50', status: 'Picked & Carted' }
+        { name: 'Amul Pasteurised Butter 500g', category: 'Row 1 Side A (Milk & Dairy)', price: '₹275', status: 'Picked & Carted' },
+        { name: 'D-Mart Fresh Curd Pouch 400g', category: 'Row 1 Side A (Milk & Dairy)', price: '₹35', status: 'Picked & Carted' }
       ],
-      estimatedValue: '$4.50'
+      estimatedValue: '₹310'
     },
     {
       customerId: 'Customer #2',
-      persona: 'Exploratory High-Dwell Browser',
+      persona: 'Stationery & Personal Care Browser',
       personaColor: 'bg-purple-500/10 text-purple-400 border-purple-500/30',
       totalDwellSec: 128,
       avgSpeed: '0.5 m/s (Browsing Pace)',
-      gazeFocusZone: 'Mid Shelf - Shelf 2 & Eye Level (85% Gaze Fixation)',
+      gazeFocusZone: 'Row 3: Books/Stationery (Side A) & Soaps (Side B)',
       pathwayNodes: [
-        { time: '00:08', location: 'Store Entrance A', action: 'Entered Store with Shopping Cart', badge: 'Entry' },
-        { time: '00:18', location: 'Snacks Aisle 2 (Shelf B3)', action: 'Scanned Top & Eye-Level Shelves', badge: 'Gaze Scan' },
-        { time: '00:34', location: 'Snacks Aisle 2 (Shelf B3)', action: 'Inspected Eco Potato Chips & Almond Bar', badge: 'Reach 3x' },
-        { time: '00:52', location: 'Snacks Aisle 2', action: 'Picked Eco Chips Pack & Almond Crunch Bar', badge: 'Items Picked' },
-        { time: '01:15', location: 'Cosmetics B2 Zone', action: 'Browsed Hydrating Facial Serums', badge: 'Dwell 35s' },
-        { time: '01:58', location: 'Checkout Counter 2', action: 'Proceeded to Register Line', badge: 'Checkout' }
+        { time: '00:08', location: 'D-Mart Entrance Gate A', action: 'Entered with Basket', badge: 'Entry' },
+        { time: '00:18', location: 'Row 3 Side A: Books & Stationery', action: 'Scanned Hardbound Registers & Pens', badge: 'Gaze Scan' },
+        { time: '00:34', location: 'Row 3 Side A: Stationery', action: 'Picked Classmate Notebook Pack of 6', badge: 'Item Picked' },
+        { time: '00:52', location: 'Row 3 Side B: Personal Care', action: 'Inspected Himalaya Neem Face Wash', badge: 'Reach 2x' },
+        { time: '01:15', location: 'Row 3 Side B: Hygiene', action: 'Picked Dove Beauty Soaps 4-Pack & Surf Excel', badge: 'Items Picked' },
+        { time: '01:58', location: 'Checkout Counter 3', action: 'Proceeded to Register Line', badge: 'Checkout' }
       ],
       basketItems: [
-        { name: 'Eco Roasted Potato Chips 150g', category: 'Snacks', price: '$3.20', status: 'Picked & Carted' },
-        { name: 'Almond Protein Crunch Bar', category: 'Snacks', price: '$2.80', status: 'Picked & Carted' },
-        { name: 'Hydrating Face Serum 50ml', category: 'Cosmetics', price: '$14.90', status: 'Inspected (Put Back)' }
+        { name: 'Classmate Hardbound Registers 6-Pack', category: 'Row 3 Side A (Books & Stationery)', price: '₹320', status: 'Picked & Carted' },
+        { name: 'Himalaya Purifying Neem Face Wash 150ml', category: 'Row 3 Side B (Personal Care)', price: '₹190', status: 'Picked & Carted' },
+        { name: 'Dove Cream Beauty Bathing Soap 4-Pack', category: 'Row 3 Side B (Hygiene)', price: '₹240', status: 'Picked & Carted' }
       ],
-      estimatedValue: '$6.00'
+      estimatedValue: '₹750'
     },
     {
       customerId: 'Customer #3',
-      persona: 'Express Rush Customer',
-      personaColor: 'bg-blue-500/10 text-blue-400 border-blue-500/30',
-      totalDwellSec: 28,
-      avgSpeed: '1.5 m/s (Express Pace)',
-      gazeFocusZone: 'Top Shelf (55% Gaze Fixation)',
+      persona: 'Electronics & Gadgets Shopper',
+      personaColor: 'bg-pink-500/10 text-pink-400 border-pink-500/30',
+      totalDwellSec: 95,
+      avgSpeed: '0.6 m/s (Tech Inspection)',
+      gazeFocusZone: 'Row 4: Electronics (Side A & B)',
       pathwayNodes: [
-        { time: '00:15', location: 'Side Entrance B', action: 'Rapid Entry', badge: 'Entry' },
-        { time: '00:22', location: 'Pantry Aisle 4', action: 'Direct Grab from Shelf C1', badge: 'Grab & Go' },
-        { time: '00:38', location: 'Self-Checkout Kiosk', action: 'Scanned Item & Paid via NFC', badge: 'Checkout' }
+        { time: '00:05', location: 'D-Mart Entrance Gate A', action: 'Entered Store', badge: 'Entry' },
+        { time: '00:15', location: 'Row 4 Side A: Electronics', action: 'Inspected Bluetooth Earphones & Speakers', badge: 'Reach 3x' },
+        { time: '00:38', location: 'Row 4 Side A: Electronics', action: 'Picked boat Wireless Earphones', badge: 'Item Picked' },
+        { time: '00:58', location: 'Row 4 Side B: Accessories', action: 'Picked 20,000mAh Fast Charging Powerbank', badge: 'Item Picked' },
+        { time: '01:25', location: 'Checkout Counter 5', action: 'Completed Checkout', badge: 'Checkout' }
       ],
       basketItems: [
-        { name: 'Whole Wheat Granola Pack', category: 'Pantry', price: '$5.10', status: 'Picked & Carted' }
+        { name: 'boAt Rockerz Wireless Earphones', category: 'Row 4 Side A (Electronics)', price: '₹1,299', status: 'Picked & Carted' },
+        { name: 'Mi 20000mAh Power Bank 3i Fast Charge', category: 'Row 4 Side B (Electronics)', price: '₹1,999', status: 'Picked & Carted' }
       ],
-      estimatedValue: '$5.10'
+      estimatedValue: '₹3,298'
     },
     {
       customerId: 'Customer #4',
-      persona: 'High-Engagement Comparison Shopper',
-      personaColor: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
-      totalDwellSec: 145,
-      avgSpeed: '0.4 m/s (Static Dwell)',
-      gazeFocusZone: 'Eye Level & Bottom Shelf (92% Fixation)',
+      persona: 'Kitchenware & Utensils Buyer',
+      personaColor: 'bg-amber-500/10 text-amber-400 border-amber-400/30',
+      totalDwellSec: 110,
+      avgSpeed: '0.4 m/s (Product Comparison)',
+      gazeFocusZone: 'Row 2: Cooking Items (Side A) & Utensils (Side B)',
       pathwayNodes: [
-        { time: '00:05', location: 'Store Entrance A', action: 'Entered Store', badge: 'Entry' },
-        { time: '00:20', location: 'Cosmetics B2 Zone', action: 'Deep Dwell & Price Comparison', badge: 'Dwell 85s' },
-        { time: '00:55', location: 'Cosmetics B2 Zone', action: 'Picked Organic Hydrating Lotion', badge: 'Item Picked' },
-        { time: '01:40', location: 'Beverages Aisle 1', action: 'Grabbed Mineral Water 1L', badge: 'Item Picked' },
-        { time: '02:20', location: 'Checkout Counter 1', action: 'Completed Checkout', badge: 'Checkout' }
+        { time: '00:06', location: 'D-Mart Entrance Gate A', action: 'Entered Store', badge: 'Entry' },
+        { time: '00:22', location: 'Row 2 Side A: Cooking Staples', action: 'Picked Fortune Basmati Rice 5kg & Rice Flour', badge: 'Item Picked' },
+        { time: '00:45', location: 'Row 2 Side B: Utensils', action: 'Inspected Stainless Steel Knives & Gas Lighter', badge: 'Dwell 45s' },
+        { time: '01:10', location: 'Row 2 Side B: Utensils', action: 'Picked Chef Kitchen Knife & Gas Lighter Set', badge: 'Item Picked' },
+        { time: '01:40', location: 'Checkout Counter 2', action: 'Completed Payment', badge: 'Checkout' }
       ],
       basketItems: [
-        { name: 'Organic Hydrating Body Lotion', category: 'Cosmetics', price: '$12.50', status: 'Picked & Carted' },
-        { name: 'Sparkling Mineral Water 1L', category: 'Beverages', price: '$2.20', status: 'Picked & Carted' }
+        { name: 'Fortune Everyday Basmati Rice 5kg', category: 'Row 2 Side A (Cooking Items)', price: '₹485', status: 'Picked & Carted' },
+        { name: 'Stainless Steel Kitchen Knife & Gas Lighter Pack', category: 'Row 2 Side B (Utensils)', price: '₹260', status: 'Picked & Carted' }
       ],
-      estimatedValue: '$14.70'
+      estimatedValue: '₹745'
     }
   ];
 
