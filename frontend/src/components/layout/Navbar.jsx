@@ -48,7 +48,8 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0F172A]/90 backdrop-blur-xl px-6 py-3 flex items-center justify-between gap-4 font-sans">
+      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0F172A]/90 backdrop-blur-xl px-6 py-3 flex items-center justify-between gap-4 font-sans shrink-0">
+
         {/* Left Search Bar & Store Switcher */}
         <div className="flex items-center gap-4 flex-1 max-w-xl">
           {/* Store Switcher Selector */}

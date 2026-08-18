@@ -14,6 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Eye,
+  BrainCircuit
 } from 'lucide-react';
 import { useNotifications } from '../../contexts/NotificationContext';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -29,17 +30,20 @@ export default function Sidebar() {
     { path: '/shelves', label: 'Shelves', icon: Layers },
     { path: '/video-analysis', label: 'Video Analysis AI', icon: Film, badge: 'YOLOv8' },
     { path: '/analytics', label: 'Analytics', icon: BarChart3 },
-    { path: '/recommendations', label: 'Recommendations', icon: Sparkles, highlight: true },
+    { path: '/intelligence', label: 'Retail Intelligence', icon: BrainCircuit, highlight: true, badge: 'M3' },
+    { path: '/recommendations', label: 'Recommendations', icon: Sparkles },
     { path: '/reports', label: 'Reports', icon: FileText },
     { path: '/notifications', label: 'Notifications', icon: Bell, count: unreadCount },
     { path: '/settings', label: 'Settings', icon: Settings },
     { path: '/profile', label: 'User Profile', icon: User },
   ];
 
+
   return (
     <aside
-      className={`bg-black border-r border-zinc-800 min-h-screen flex flex-col transition-all duration-300 relative z-20 font-sans ${collapsed ? 'w-20' : 'w-64'}`}
+      className={`bg-black border-r border-zinc-800 h-screen shrink-0 flex flex-col transition-all duration-300 relative z-20 font-sans ${collapsed ? 'w-20' : 'w-64'}`}
     >
+
       {/* Brand Header */}
       <div className="p-4 border-b border-zinc-800 flex items-center justify-between">
         <div className={`flex items-center gap-3 overflow-hidden ${collapsed ? 'justify-center w-full' : ''}`}>

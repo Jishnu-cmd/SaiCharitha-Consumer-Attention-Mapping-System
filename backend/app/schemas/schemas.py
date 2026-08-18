@@ -213,3 +213,83 @@ class DashboardAnalyticsOut(BaseModel):
     camera_health_summary: List[dict]
     recent_alerts: List[NotificationOut]
     ai_recommendations: List[dict]
+
+
+# Milestone 3 Schemas
+class BehaviorPatternOut(BaseModel):
+    id: int
+    video_id: int
+    pattern_type: str
+    description: str
+    evidence: str
+    confidence: float
+    created_at: datetime
+    class Config:
+        from_attributes = True
+
+class HeatmapDataOut(BaseModel):
+    id: int
+    video_id: int
+    zone_id: Optional[str] = None
+    metric_type: str
+    coordinates: str
+    created_at: datetime
+    class Config:
+        from_attributes = True
+
+class ProductScoreOut(BaseModel):
+    id: int
+    video_id: int
+    product_id: str
+    product_name: str
+    attention_events: int
+    attention_duration: float
+    dwell_time: float
+    repeat_events: int
+    attractiveness_score: float
+    created_at: datetime
+    class Config:
+        from_attributes = True
+
+class ZoneAnalyticOut(BaseModel):
+    id: int
+    video_id: int
+    zone_id: str
+    visitor_count: int
+    dwell_time: float
+    attention_events: int
+    engagement_score: float
+    created_at: datetime
+    class Config:
+        from_attributes = True
+
+class RecommendationOut(BaseModel):
+    id: int
+    video_id: int
+    category: str
+    evidence: str
+    condition: str
+    recommendation: str
+    confidence: str
+    status: str
+    created_at: datetime
+    class Config:
+        from_attributes = True
+
+class RetailIntelligenceSummaryOut(BaseModel):
+    video_id: int
+    total_shoppers: int
+    avg_dwell_sec: float
+    max_dwell_sec: float
+    total_attention_events: int
+    top_performing_zone: str
+    most_frequent_path: str
+    shopper_metrics: dict
+    customer_journeys: List[dict]
+    zone_analytics: List[dict]
+    behavior_patterns: List[dict]
+    heatmaps: dict
+    product_rankings: List[dict]
+    product_scores_unavailable_reason: Optional[str] = None
+    recommendations: List[dict]
+

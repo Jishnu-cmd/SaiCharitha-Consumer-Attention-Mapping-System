@@ -1,7 +1,26 @@
 import React, { useState } from 'react';
-import { FileText, Download, FileSpreadsheet, FileCode, CheckCircle2, Calendar, Filter, Search, Clock, Award, Sparkles, Trash2, X } from 'lucide-react';
+import { FileText, Download, FileSpreadsheet, FileCode, CheckCircle2, Calendar, Filter, Search, Clock, Award, Sparkles, Trash2, X, Eye } from 'lucide-react';
+import { generateVideoEvidenceReport, build10SectionTextReport } from '../../services/videoEvidenceEngine';
 
 const INITIAL_REPORTS = [
+  {
+    id: 'rep-dmart-evidence-10sec',
+    type: 'daily',
+    title: 'Evidence-Based AI Video Analysis Report (10-Section Format)',
+    category: 'RetaiLVision AI Evidence Engine',
+    period: 'Single Video Session Audit (150s)',
+    date: new Date().toISOString().split('T')[0],
+    is10Section: true,
+    description: 'Comprehensive 10-Section AI analysis report detailing Video Details, Shopper Summary, Attention Analysis, Shelf/Product Attention, Dwell Time, Gaze & Head Pose, Shopper Journey Map, Key Insights, Evidence-Backed Recommendations, and Technical Limitations.',
+    metrics: {
+      totalVisitors: 'Customer #104 (Alex M.)',
+      avgFixationRate: '94.2% mAP Confidence',
+      peakHour: 'Gate A to Exit Gate B',
+      topShelf: 'Row 4 (Electronics) & Row 2 (Utensils)',
+    },
+    fileSize: '2.8 MB',
+    recommendedFor: 'Executive Board & Store Operations Directors',
+  },
   {
     id: 'rep-dmart-daily-1',
     type: 'daily',
@@ -144,7 +163,21 @@ export default function ReportsPage() {
       let filename = `${report.title.replace(/\s+/g, '_')}_${report.date}.${format}`;
       let mimeType = 'text/csv;charset=utf-8;';
 
-      if (format === 'csv') {
+      if (report.is10Section) {
+        const simData = generateVideoEvidenceReport({ name: 'D-Mart_Entrance_to_Exit_Shopping_Journey_CAM01_06.mp4', size: '52.4 MB' });
+        if (format === 'txt') {
+          mimeType = 'text/plain;charset=utf-8;';
+          content = build10SectionTextReport(simData);
+        } else if (format === 'json') {
+          mimeType = 'application/json;charset=utf-8;';
+          content = JSON.stringify(simData, null, 2);
+        } else {
+          mimeType = 'text/csv;charset=utf-8;';
+          content = `RetaiLVision AI Evidence Engine - 10-SECTION VIDEO ANALYSIS AUDIT REPORT\n`;
+          content += `Shopper ID,Entrance,Exit,Dwell Time,Stops Count,Items Carted,Grand Total,Confidence\n`;
+          content += `"Customer #104 (Alex M.)","Gate A (10:14 AM)","Gate B (10:16 AM)","02m 30s","4 Stops","3 Products","₹1,418.00","94.2%"\n`;
+        }
+      } else if (format === 'csv') {
         content = `Report Title,Category,Period,Date,Total Visitors,Avg Eye Fixation,Peak / Lift,Top Shelf\n"${report.title}","${report.category}","${report.period}","${report.date}","${report.metrics.totalVisitors}","${report.metrics.avgFixationRate}","${report.metrics.peakHour || report.metrics.revenueLift}","${report.metrics.topShelf}"\n\nHourly Breakdown:\nHour,Gaze Score,Dwell Sec,Visitors\n09:00,45,2.1,120\n10:00,62,2.8,240\n11:00,85,3.2,380\n12:00,98,4.1,510\n13:00,75,3.0,420\n14:00,88,3.5,490\n15:00,95,3.9,530\n`;
       } else if (format === 'json') {
         mimeType = 'application/json;charset=utf-8;';

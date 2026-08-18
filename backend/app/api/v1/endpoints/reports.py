@@ -24,3 +24,13 @@ def generate_report(report_type: str, date_range: str, title: str, db: Session =
     db.commit()
     db.refresh(new_report)
     return new_report
+
+@router.get("/{video_id}")
+def get_video_full_intelligence_report(video_id: int, db: Session = Depends(get_db)):
+    """
+    Generates and returns the full 9-section evidence-backed Behavioral Intelligence Report.
+    """
+    from app.services.report_generator import Milestone3ReportGenerator
+    generator = Milestone3ReportGenerator(db)
+    return generator.generate_full_report(video_id)
+

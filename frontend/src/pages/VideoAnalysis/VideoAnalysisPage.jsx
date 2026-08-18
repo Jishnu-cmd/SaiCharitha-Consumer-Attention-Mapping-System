@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
-import { Film, Download, FileText, FileSpreadsheet, FileCode, Video, Sparkles, CheckCircle2, ShieldCheck, AlertCircle, Navigation } from 'lucide-react';
+import { Film, Download, FileText, FileSpreadsheet, FileCode, Video, Sparkles, CheckCircle2, ShieldCheck, AlertCircle, Navigation, Eye } from 'lucide-react';
 import VideoUploadPanel from '../../components/video/VideoUploadPanel';
 import ProcessingPipelineProgress from '../../components/video/ProcessingPipelineProgress';
 import AIVideoOverlayCanvas from '../../components/video/AIVideoOverlayCanvas';
-import VideoAnalyticsPanel from '../../components/video/VideoAnalyticsPanel';
-import VideoAIRecommendations from '../../components/video/VideoAIRecommendations';
-import CustomerShoppingJourneyPanel from '../../components/video/CustomerShoppingJourneyPanel';
 import ShopperJourneyVideoGenerator from '../../components/video/ShopperJourneyVideoGenerator';
-import { generateVideoEvidenceReport } from '../../services/videoEvidenceEngine';
+import EvidenceReportModal from '../../components/video/EvidenceReportModal';
+import Full10SectionEvidenceReportView from '../../components/video/Full10SectionEvidenceReportView';
+import { generateVideoEvidenceReport, build10SectionTextReport } from '../../services/videoEvidenceEngine';
 
 export default function VideoAnalysisPage() {
   const [selectedVideo, setSelectedVideo] = useState(null);
@@ -18,6 +17,7 @@ export default function VideoAnalysisPage() {
   const [analysisData, setAnalysisData] = useState(() => generateVideoEvidenceReport({ name: 'D-Mart_Entrance_to_Exit_Shopping_Journey.mp4', size: '48.2 MB' }));
   const [liveMetrics, setLiveMetrics] = useState(null);
   const [showSimulatedGenerator, setShowSimulatedGenerator] = useState(true);
+  const [showEvidenceReportModal, setShowEvidenceReportModal] = useState(false);
 
   const handleUpdateLiveMetrics = (metrics) => {
     setLiveMetrics(metrics);
@@ -110,29 +110,7 @@ export default function VideoAnalysisPage() {
       content += `Shopper ID,Entrance,Exit,Dwell Time,Stops Count,Items Carted,Grand Total\n`;
       content += `"Customer #104 (Alex M.)","Gate A (10:14 AM)","Gate B (10:16 AM)","02m 30s","4 Stops","3 Products","₹1,418.00"\n`;
     } else {
-      content = `================================================================================\n`;
-      content += `AI VIDEO SHOPPING JOURNEY ANALYSIS REPORT (ENTRANCE TO EXIT)\n`;
-      content += `================================================================================\n\n`;
-      content += `Video Name: ${metadata.videoName}\n`;
-      content += `Shopper ID: Customer #104 (Alex M.)\n`;
-      content += `Pathway Route: Gate A (Entrance) -> Row 1 Snacks -> Row 2 Utensils -> Row 4 Electronics -> Counter 4 -> Gate B (Exit)\n`;
-      content += `Total In-Store Dwell Time: 02m 30s (150 Seconds)\n\n`;
-      content += `WHERE HE STOPPED (DWELL LOCATIONS):\n`;
-      content += `1. Row 1 Side B (Packaged Snacks) - Dwell: 28s | Arrival: 00:15\n`;
-      content += `2. Row 2 Side B (Cooking Utensils) - Dwell: 42s | Arrival: 00:45\n`;
-      content += `3. Row 4 Side A (Electronics & Audio) - Dwell: 35s | Arrival: 01:20\n`;
-      content += `4. Express Checkout Counter 4 - Dwell: 25s | Arrival: 02:05\n\n`;
-      content += `WHAT HE SEEN (EYE-GAZE FIXATION):\n`;
-      content += `• Crispy Potato Chips 150g (Gaze: 4.8s | Score: 94.2%)\n`;
-      content += `• Stainless Steel Chef Knife Set (Gaze: 8.4s | Score: 91.5%)\n`;
-      content += `• boAt Rockerz 255 Wireless Earphones (Gaze: 12.1s | Score: 96.8%)\n\n`;
-      content += `WHAT HE PICKED & CARTED:\n`;
-      content += `• 2x Crispy Potato Chips 150g @ ₹35 = ₹70\n`;
-      content += `• 1x Stainless Steel Chef Knife Set @ ₹349 = ₹349\n`;
-      content += `• 1x boAt Rockerz 255 Wireless Earphones @ ₹999 = ₹999\n`;
-      content += `GRAND TOTAL RECEIPT: ₹1,418.00 (Paid via UPI)\n\n`;
-      content += `================================================================================\n`;
-      content += `Generated via RetaiLVision AI Engine\n`;
+      content = build10SectionTextReport(analysisData);
     }
 
     const blob = new Blob([content], { type: mimeType });
@@ -198,19 +176,12 @@ export default function VideoAnalysisPage() {
         onUpdateLiveMetrics={handleUpdateLiveMetrics}
       />
 
-      {/* 4. Retail Analytics Panel (Live Updating Metrics) */}
-      <VideoAnalyticsPanel
-        isAnalyzed={isAnalyzed}
-        analysisData={analysisData}
-        liveMetrics={liveMetrics}
-      />
-
-      {/* 5. Customer Shopping Journey & Behavioral Pathways Panel */}
+      {/* 4. Complete 10-Section Evidence-Based AI Video Analysis Report (Rendered Inline Below Video) */}
       {isAnalyzed && analysisData && (
-        <CustomerShoppingJourneyPanel customerJourneys={analysisData.customerJourneys} />
+        <Full10SectionEvidenceReportView analysisData={analysisData} />
       )}
 
-      {/* 6. Dynamic Export Options Section */}
+      {/* 5. Dynamic Export Options Section */}
       {isAnalyzed && analysisData && (
         <div className="p-6 bg-[#111827] border border-slate-800 rounded-3xl space-y-4 shadow-xl">
           <div className="flex items-center justify-between">
@@ -228,37 +199,44 @@ export default function VideoAnalysisPage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <button
+              onClick={() => setShowEvidenceReportModal(true)}
+              className="py-3 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2"
+            >
+              <Eye className="w-4 h-4 text-cyan-300" /> View 10-Section AI Report
+            </button>
+
             <button
               onClick={() => handleExport('txt')}
-              className="py-2.5 px-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold rounded-xl transition flex items-center justify-center gap-1.5"
+              className="py-3 px-4 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold rounded-xl transition flex items-center justify-center gap-2"
             >
-              <FileText className="w-4 h-4 text-blue-400" /> Full Evidence Report (.TXT)
+              <FileText className="w-4 h-4 text-blue-400" /> Download 10-Sec Report (.TXT)
             </button>
 
             <button
               onClick={() => handleExport('csv')}
-              className="py-2.5 px-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold rounded-xl transition flex items-center justify-center gap-1.5"
+              className="py-3 px-4 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold rounded-xl transition flex items-center justify-center gap-2"
             >
               <FileSpreadsheet className="w-4 h-4 text-emerald-400" /> Detections CSV
             </button>
 
             <button
               onClick={() => handleExport('json')}
-              className="py-2.5 px-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold rounded-xl transition flex items-center justify-center gap-1.5"
+              className="py-3 px-4 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold rounded-xl transition flex items-center justify-center gap-2"
             >
               <FileCode className="w-4 h-4 text-amber-400" /> ByteTrack JSON
-            </button>
-
-            <button
-              onClick={() => handleExport('txt')}
-              className="py-2.5 px-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold rounded-xl transition flex items-center justify-center gap-1.5"
-            >
-              <Video className="w-4 h-4 text-purple-400" /> Processed Video Audit
             </button>
           </div>
         </div>
       )}
+
+      {/* 10-Section Evidence Report Modal */}
+      <EvidenceReportModal
+        isOpen={showEvidenceReportModal}
+        onClose={() => setShowEvidenceReportModal(false)}
+        analysisData={analysisData}
+      />
     </div>
   );
 }

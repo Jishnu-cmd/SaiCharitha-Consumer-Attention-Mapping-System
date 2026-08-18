@@ -23,6 +23,8 @@ import ReportsPage from './pages/Reports/ReportsPage';
 import NotificationsPage from './pages/Notifications/NotificationsPage';
 import SettingsPage from './pages/Settings/SettingsPage';
 import ProfilePage from './pages/Profile/ProfilePage';
+import RetailIntelligencePage from './pages/Intelligence/RetailIntelligencePage';
+
 
 import { useAuth } from './contexts/AuthContext';
 
@@ -37,17 +39,17 @@ const ProtectedManagerLayout = ({ children }) => {
   }
 
   return (
-    <div className="flex min-h-screen bg-[#0F172A] text-slate-100 font-sans">
+    <div className="flex h-screen overflow-hidden bg-[#0F172A] text-slate-100 font-sans">
       <Sidebar />
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         <Navbar />
         <main className="flex-1 p-4 md:p-6 overflow-y-auto space-y-4">
           {children}
         </main>
-
       </div>
     </div>
   );
+
 };
 
 // Protected Layout for Worker Workspace
@@ -152,6 +154,16 @@ export default function App() {
           </ProtectedManagerLayout>
         }
       />
+
+      <Route
+        path="/intelligence"
+        element={
+          <ProtectedManagerLayout>
+            <RetailIntelligencePage />
+          </ProtectedManagerLayout>
+        }
+      />
+
 
       <Route
         path="/recommendations"

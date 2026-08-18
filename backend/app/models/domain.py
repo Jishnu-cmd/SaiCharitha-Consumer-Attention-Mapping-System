@@ -156,3 +156,60 @@ class Detection(Base):
 
     video = relationship("Video", back_populates="detections")
 
+# Milestone 3 Models
+class BehaviorPattern(Base):
+    __tablename__ = "behavior_patterns"
+    id = Column(Integer, primary_key=True, index=True)
+    video_id = Column(Integer, ForeignKey("videos.id"), nullable=False)
+    pattern_type = Column(String, nullable=False) # High Traffic, High Dwell, High Attention, Repeat Visit, Low Engagement, Congestion
+    description = Column(String, nullable=False)
+    evidence = Column(Text, nullable=False)
+    confidence = Column(Float, default=0.9)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+class HeatmapData(Base):
+    __tablename__ = "heatmaps"
+    id = Column(Integer, primary_key=True, index=True)
+    video_id = Column(Integer, ForeignKey("videos.id"), nullable=False)
+    zone_id = Column(String, nullable=True)
+    metric_type = Column(String, nullable=False) # movement, attention, shelf
+    coordinates = Column(Text, nullable=False) # JSON array of {x, y, intensity}
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+class ProductScore(Base):
+    __tablename__ = "product_scores"
+    id = Column(Integer, primary_key=True, index=True)
+    video_id = Column(Integer, ForeignKey("videos.id"), nullable=False)
+    product_id = Column(String, nullable=False)
+    product_name = Column(String, nullable=False)
+    attention_events = Column(Integer, default=0)
+    attention_duration = Column(Float, default=0.0)
+    dwell_time = Column(Float, default=0.0)
+    repeat_events = Column(Integer, default=0)
+    attractiveness_score = Column(Float, default=0.0)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+class ZoneAnalytic(Base):
+    __tablename__ = "zone_analytics"
+    id = Column(Integer, primary_key=True, index=True)
+    video_id = Column(Integer, ForeignKey("videos.id"), nullable=False)
+    zone_id = Column(String, nullable=False)
+    visitor_count = Column(Integer, default=0)
+    dwell_time = Column(Float, default=0.0)
+    attention_events = Column(Integer, default=0)
+    engagement_score = Column(Float, default=0.0)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+class Recommendation(Base):
+    __tablename__ = "recommendations"
+    id = Column(Integer, primary_key=True, index=True)
+    video_id = Column(Integer, ForeignKey("videos.id"), nullable=False)
+    category = Column(String, nullable=False) # Shelf Optimization, Workforce Optimization, Checkout Optimization, Store Layout
+    evidence = Column(Text, nullable=False)
+    condition = Column(String, nullable=False)
+    recommendation = Column(Text, nullable=False)
+    confidence = Column(String, default="High") # High, Medium, Low
+    status = Column(String, default="Active")
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
